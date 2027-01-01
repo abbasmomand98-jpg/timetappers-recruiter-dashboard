@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Recruiter Dashboard — TimeTappers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#f7f9f8; --surface:#ffffff; --surface2:#f8fafc; --surface3:#eef2f3;
+    --ink:#1f2937; --muted:#52606e; --faint:#7c8a97; --line:#e3e9ec; --line-strong:#d3dde1;
+    --brand:#2dd4bf; --brand-hover:#14b8a6; --brand-strong:#0f766e; --brand-soft:#e6f7f3; --brand-ink:#ffffff;
+    --primary:#0f766e; --primary-hover:#115e59; --primary-ink:#ffffff;
+    --amber-brand:#fbbf24; --amber-brand-ink:#78350f; --amber-deep:#b45309; --amber-soft-bg:#fef6e0;
+    --header:#ffffff; --slate:#1f2937; --slate-bar:#1f2937;
+    --side-ink:#1f2937; --side-muted:#64748b; --side-hover:#f1f5f4; --side-active:#e6f7f3; --side-line:#e3e9ec; --side-tip:#fef6e0;
+    --green:#0f766e; --green-soft:#e6f7f3;
+    --amber:#92400e; --amber-soft:#fef3c7;
+    --rose:#be2a41; --rose-soft:#fdeef1;
+    --violet:#6d4fc4; --violet-soft:#efebfb;
+    --blue:#2563eb; --blue-soft:#e8effd;
+    --shadow:0 1px 2px rgba(31,41,55,.04),0 4px 16px -8px rgba(31,41,55,.08);
+    --shadow-lg:0 16px 40px -16px rgba(31,41,55,.22);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1622; --surface:#1a2433; --surface2:#212e40; --surface3:#2a3a4f;
+      --ink:#f3f6f8; --muted:#c3ced8; --faint:#93a3b3; --line:#2c3b4e; --line-strong:#3a4c63;
+      --brand:#2dd4bf; --brand-hover:#5eead4; --brand-strong:#5eead4; --brand-soft:#123b38; --brand-ink:#10201e;
+      --primary:#2dd4bf; --primary-hover:#5eead4; --primary-ink:#10201e;
+      --amber-brand:#fbbf24; --amber-brand-ink:#451a03; --amber-deep:#fbbf24; --amber-soft-bg:#2e2410;
+      --header:#16202e; --slate:#1f2937; --slate-bar:#e8eef4;
+      --side-ink:#f3f6f8; --side-muted:#93a3b3; --side-hover:rgba(255,255,255,.06); --side-active:rgba(45,212,191,.14); --side-line:#2c3b4e; --side-tip:rgba(251,191,36,.08);
+      --green:#5eead4; --green-soft:#123b38;
+      --amber:#fbbf24; --amber-soft:#3a2a08;
+      --rose:#fb8fa1; --rose-soft:#3d1c26;
+      --violet:#bfa9f7; --violet-soft:#2c2450;
+      --blue:#8db1fb; --blue-soft:#1c2c4e;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+      --shadow-lg:0 24px 56px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1622; --surface:#1a2433; --surface2:#212e40; --surface3:#2a3a4f;
+    --ink:#f3f6f8; --muted:#c3ced8; --faint:#93a3b3; --line:#2c3b4e; --line-strong:#3a4c63;
+    --brand:#2dd4bf; --brand-hover:#5eead4; --brand-strong:#5eead4; --brand-soft:#123b38; --brand-ink:#10201e;
+    --primary:#2dd4bf; --primary-hover:#5eead4; --primary-ink:#10201e;
+    --amber-brand:#fbbf24; --amber-brand-ink:#451a03; --amber-deep:#fbbf24; --amber-soft-bg:#2e2410;
+    --header:#16202e; --slate:#1f2937; --slate-bar:#e8eef4;
+    --side-ink:#f3f6f8; --side-muted:#93a3b3; --side-hover:rgba(255,255,255,.06); --side-active:rgba(45,212,191,.14); --side-line:#2c3b4e; --side-tip:rgba(251,191,36,.08);
+    --green:#5eead4; --green-soft:#123b38;
+    --amber:#fbbf24; --amber-soft:#3a2a08;
+    --rose:#fb8fa1; --rose-soft:#3d1c26;
+    --violet:#bfa9f7; --violet-soft:#2c2450;
+    --blue:#8db1fb; --blue-soft:#1c2c4e;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5);
+    --shadow-lg:0 24px 56px -18px rgba(0,0,0,.7);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,-apple-system,sans-serif;font-size:14.5px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  h1,h2,h3{font-family:"Poppins",system-ui,sans-serif;margin:0;letter-spacing:-.01em;font-weight:700;color:var(--ink)}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input,select,textarea{font:inherit;color:var(--ink)}
+  :focus-visible{outline:2px solid var(--brand-strong);outline-offset:2px;border-radius:8px}
+  svg.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .app{display:flex;min-height:100vh;align-items:stretch}
+
+  /* ---------- Sidebar ---------- */
+  .sidebar{width:240px;flex:none;position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:24px 16px 20px;color:var(--side-ink);background:var(--header);border-right:1px solid var(--side-line)}
+  .brand{display:flex;align-items:center;gap:11px;padding:0 8px 20px;border-bottom:1px solid var(--side-line)}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:var(--amber-soft-bg);display:grid;place-items:center;flex:none}
+  .brand-mark svg{width:25px;height:25px;stroke:var(--amber-deep);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .brand-name{font-weight:700;font-size:16.5px;color:var(--side-ink);line-height:1.15;white-space:nowrap;letter-spacing:-.01em}
+  .brand-name span{color:var(--amber-deep)}
+  .brand-sub{font-size:11.5px;color:var(--side-muted);font-weight:500;margin-top:1px}
+  .nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+  .nav-label{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:14px 12px 6px}
+  .nav-label:first-child{padding-top:2px}
+  .nav-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 12px;border-radius:10px;color:var(--side-muted);font-weight:500;font-size:14px;min-height:42px;transition:background .15s,color .15s}
+  .nav-btn svg{width:18px;height:18px}
+  .nav-btn:hover{background:var(--side-hover);color:var(--side-ink)}
+  .nav-btn.active{background:var(--side-active);color:var(--brand-strong);font-weight:600}
+  .nav-btn .count{margin-left:auto;background:var(--amber-brand);color:#451a03;font-size:11px;font-weight:700;min-width:22px;text-align:center;padding:1px 7px;border-radius:99px;line-height:1.5}
+  .side-foot{margin-top:auto;padding-top:16px}
+  .side-tip{background:var(--side-tip);border:1px solid var(--side-line);border-radius:14px;padding:14px 15px;font-size:12.5px;color:var(--side-muted);line-height:1.55;margin-bottom:14px}
+  .side-tip b{color:var(--side-ink);display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+  .profile{display:flex;align-items:center;gap:10px;padding:4px 8px}
+  .profile .who{line-height:1.3;min-width:0}
+  .profile .who b{color:var(--side-ink);font-size:13.5px;font-weight:600;display:block;white-space:nowrap}
+  .profile .who span{font-size:12px;color:var(--side-muted)}
+
+  .avatar{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:600;font-size:14.5px;color:#fff;flex:none;letter-spacing:.02em}
+  .avatar.sm{width:36px;height:36px;border-radius:10px;font-size:12.5px}
+  .avatar.lg{width:56px;height:56px;border-radius:16px;font-size:19px}
+
+  /* ---------- Main ---------- */
+  main{flex:1;min-width:0;padding:28px 32px 96px;max-width:1440px;margin:0 auto;width:100%}
+  .topbar{display:none}
+  .crumb{font-size:12.5px;font-weight:500;color:var(--faint);display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+  .crumb b{color:var(--brand-strong);font-weight:600}
+  .page-head{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:10px;padding:4px 0 2px}
+  .page-head h1{font-size:28px;line-height:1.15}
+  .page-sub{color:var(--muted);margin:5px 0 0;font-size:14px;max-width:620px;line-height:1.6}
+  .head-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:99px;font-weight:600;font-size:13.5px;min-height:42px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);transition:background .15s,border-color .15s,box-shadow .15s;text-decoration:none}
+  .btn svg{width:16px;height:16px}
+  .btn:hover{border-color:var(--faint);box-shadow:var(--shadow)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+  .btn.primary:hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+  .btn.amber{background:var(--amber-brand);border-color:var(--amber-brand);color:#451a03}
+  .btn.amber:hover{background:#f59e0b;border-color:#f59e0b}
+  .btn.small{padding:7px 14px;min-height:36px;font-size:13px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+  /* Job bar */
+  .job-bar{margin-top:22px;padding:20px 22px;display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:28px;align-items:center}
+  .field-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:block;margin-bottom:7px}
+  select.input,input.input,textarea.input{width:100%;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:10px 14px;font-weight:500;font-size:14px;min-height:44px;transition:border-color .15s,box-shadow .15s}
+  select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237c8a97' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:38px}
+  .input:hover{border-color:var(--faint)}
+  .input:focus{outline:none;border-color:var(--brand-hover);box-shadow:0 0 0 3px var(--brand-soft)}
+  .job-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:500;padding:5px 11px;border-radius:99px;line-height:1.45}
+  .chip svg{width:14px;height:14px}
+  .chip.open{background:var(--green-soft);border-color:transparent;color:var(--green);font-weight:600}
+  .pipeline{min-width:0}
+  .pipeline-head{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:9px}
+  .pipeline-head span:last-child{color:var(--muted);font-weight:500}
+  .pipeline-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--surface3);gap:2px}
+  .pipeline-bar button{height:100%;min-height:0;padding:0;transition:filter .15s}
+  .pipeline-bar button:hover{filter:brightness(1.12)}
+  .pipeline-legend{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:9px}
+  .pipeline-legend button{display:inline-flex;gap:6px;align-items:center;padding:3px 2px;min-height:28px;color:var(--muted);font-weight:500;font-size:12.5px}
+  .pipeline-legend button:hover{color:var(--ink)}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+  .kpi{padding:18px 20px;display:flex;gap:14px;align-items:center;text-align:left;width:100%;transition:border-color .15s,box-shadow .15s}
+  .kpi:hover{border-color:var(--line-strong);box-shadow:var(--shadow-lg)}
+  .kpi-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:none}
+  .kpi-ic svg{width:20px;height:20px}
+  .kpi-num{font-size:24px;font-weight:700;line-height:1.1;display:block}
+  .kpi-label{font-size:13px;font-weight:600;color:var(--ink);margin-top:1px;display:block;line-height:1.35}
+  .kpi-sub{font-size:12px;color:var(--faint);font-weight:400;display:block;line-height:1.4}
+
+  /* Toolbar */
+  .toolbar{margin-top:16px;padding:16px 18px;position:sticky;top:14px;z-index:30}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:4px;width:fit-content;max-width:100%}
+  .tab{padding:8px 15px;border-radius:99px;font-weight:500;font-size:13.5px;color:var(--muted);min-height:38px;display:inline-flex;gap:7px;align-items:center;transition:background .15s,color .15s}
+  .tab .n{background:var(--surface3);color:var(--muted);border-radius:99px;padding:0 7px;font-size:11.5px;font-weight:600;line-height:1.6}
+  .tab:hover{color:var(--ink)}
+  .tab.active{background:var(--slate);color:#fff;font-weight:600}
+  .tab.active .n{background:rgba(255,255,255,.2);color:#fff}
+  .toolbar-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px;align-items:center}
+  .search{flex:1;min-width:220px;position:relative}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--faint);pointer-events:none}
+  .search input{padding-left:40px}
+  .toolbar-row select{width:auto;min-width:158px}
+  .toolbar-row .grow-label{font-size:13px;font-weight:500;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+  /* Content grid */
+  .content{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:24px;align-items:start}
+  .list-head{display:flex;align-items:center;gap:10px;padding:2px 2px 14px;flex-wrap:wrap}
+  .list-head h2{font-size:17px}
+  .list-head .showing{color:var(--muted);font-size:13px;font-weight:400}
+  .select-all{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;padding:6px 2px;margin-left:auto}
+  .select-all:hover{color:var(--ink)}
+  input[type="checkbox"]{width:18px;height:18px;accent-color:var(--brand-strong);cursor:pointer;flex:none;margin:0}
+  .col-head{display:none}
+  .candidate-list{display:flex;flex-direction:column;gap:14px}
+  .cand{padding:20px 22px 16px;transition:border-color .15s,box-shadow .15s}
+  .cand:hover{border-color:var(--line-strong);box-shadow:var(--shadow-lg)}
+  .cand.selected{border-color:var(--brand-hover);box-shadow:0 0 0 1px var(--brand-hover),var(--shadow)}
+  .cand.rejected{opacity:.68}
+  .cand-grid{display:grid;grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"check who match" "check metrics metrics" "check reason reason";column-gap:14px;row-gap:14px;align-items:start}
+  .cand-check{grid-area:check;padding-top:13px;display:flex;justify-content:center}
+  .cand-who{grid-area:who;display:flex;gap:13px;min-width:0;align-items:flex-start}
+  .cand-who .avatar{width:46px;height:46px;border-radius:13px;font-size:15px}
+  .cand-name{font-weight:600;font-size:16px;text-align:left;padding:1px 0;min-height:0;line-height:1.3;color:var(--ink)}
+  .cand-name:hover{color:var(--brand-strong);text-decoration:underline;text-underline-offset:3px}
+  .cand-role{font-size:13px;color:var(--muted);font-weight:400;line-height:1.45;margin-top:1px}
+  .cand-role b{color:var(--ink);font-weight:500}
+  .skills{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .skill{font-size:11.5px;font-weight:500;background:var(--brand-soft);color:var(--brand-strong);padding:3px 10px;border-radius:99px;line-height:1.55}
+  .metrics{grid-area:metrics;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:13px 4px}
+  .metrics .cell{padding:0 16px;border-left:1px solid var(--line);min-width:0}
+  .metrics .cell:first-child{border-left:0}
+  .cell{font-size:13.5px;font-weight:400;color:var(--muted);min-width:0}
+  .cell b{color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+  .cell-label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin-bottom:3px;line-height:1.4}
+  .ctc-arrow{color:var(--faint);font-weight:500}
+  .ctc-hike{font-size:11.5px;font-weight:600;color:var(--amber-deep);white-space:nowrap}
+  .reason-cell{grid-area:reason;padding:0 2px}
+  .reason-cell .cell-label{margin-bottom:2px}
+  .reason{font-size:13.5px;line-height:1.6;color:var(--muted);display:block;max-width:72ch}
+  .match{grid-area:match;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:1px}
+  .match-ring{position:relative;width:48px;height:48px}
+  .match-ring svg{transform:rotate(-90deg);display:block}
+  .match-ring .val{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:12.5px;color:var(--ink)}
+  .match small{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .cand-foot{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .applied{font-size:12.5px;color:var(--faint);font-weight:400}
+  .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .act{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 15px;border-radius:99px;font-weight:600;font-size:13px;min-height:38px;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s}
+  .act svg{width:15px;height:15px}
+  .act:active{transform:translateY(1px)}
+  .act.shortlist{background:var(--green-soft);color:var(--green)}
+  .act.schedule{background:var(--violet-soft);color:var(--violet)}
+  .act.hold{background:var(--amber-soft);color:var(--amber)}
+  .act.reject{background:var(--rose-soft);color:var(--rose)}
+  .act.view{background:var(--surface);color:var(--muted);border-color:var(--line-strong);font-weight:500}
+  .act:hover{filter:brightness(.985)}
+  .act.view:hover{color:var(--ink);border-color:var(--faint)}
+  .act.is-current.shortlist{background:var(--primary);color:var(--primary-ink)}
+  .act.is-current.schedule{background:#6d4fc4;color:#fff}
+  .act.is-current.hold{background:var(--amber-brand);color:#451a03}
+  .act.is-current.reject{background:#be2a41;color:#fff}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;line-height:1.5}
+  .pill.new{background:var(--blue-soft);color:var(--blue)}
+  .pill.shortlisted{background:var(--green-soft);color:var(--green)}
+  .pill.hold{background:var(--amber-soft);color:var(--amber)}
+  .pill.scheduled{background:var(--violet-soft);color:var(--violet)}
+  .pill.rejected{background:var(--rose-soft);color:var(--rose)}
+  .interview-note{font-size:12.5px;font-weight:600;color:var(--violet);display:inline-flex;align-items:center;gap:5px}
+  .empty{padding:52px 24px;text-align:center}
+  .empty h3{font-size:17px;margin-bottom:6px}
+  .empty p{color:var(--muted);margin:0 auto 18px;max-width:380px;font-size:14px}
+
+  /* Rail */
+  .rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:150px}
+  .rail-card{padding:20px}
+  .rail-card h3{font-size:15px;display:flex;align-items:center;gap:9px}
+  .rail-card h3 svg{color:var(--brand-strong);width:18px;height:18px}
+  .rail-sub{font-size:12.5px;color:var(--muted);font-weight:400;margin:4px 0 0;line-height:1.55}
+  .upcoming-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .upcoming-item:last-of-type{border-bottom:0;padding-bottom:2px}
+  .date-badge{width:48px;flex:none;text-align:center;background:var(--violet-soft);color:var(--violet);border-radius:12px;padding:7px 2px}
+  .date-badge b{display:block;font-size:17px;font-weight:700;line-height:1.15}
+  .date-badge span{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+  .upcoming-item .who b{font-size:14px;font-weight:600;display:block;line-height:1.35;color:var(--ink)}
+  .upcoming-item .who span{font-size:12.5px;color:var(--muted);font-weight:400;display:block;line-height:1.5}
+  .insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .insight{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+  .insight b{font-size:18px;font-weight:700;display:block;line-height:1.2;color:var(--ink)}
+  .insight span{font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.4;display:block;margin-top:2px}
+  .source-row{margin-top:13px}
+  .source-row .top{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:500;color:var(--ink)}
+  .source-row .top span:last-child{color:var(--faint);font-weight:400;font-size:12.5px}
+  .bar{height:7px;background:var(--surface3);border-radius:99px;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:var(--brand-hover)}
+  .attention-btn{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:13px;background:var(--surface2);border:1px solid var(--line);margin-top:10px;font-weight:600;font-size:13.5px;color:var(--ink);min-height:52px;transition:border-color .15s,background .15s}
+  .attention-btn:hover{border-color:var(--line-strong)}
+  .attention-btn svg{width:18px;height:18px}
+  .attention-btn .n{margin-left:auto;font-size:17px;font-weight:700}
+  .attention-btn small{display:block;color:var(--muted);font-weight:400;font-size:12px;line-height:1.45}
+
+  /* ---------- Design notes ---------- */
+  .design-notes{margin-top:40px;padding:32px;scroll-margin-top:76px}
+  .design-notes h2{font-size:23px}
+  .design-notes .dn-intro{color:var(--muted);font-weight:400;font-size:14px;line-height:1.7;margin:8px 0 0;max-width:860px}
+  .dn-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 36px;margin-top:28px}
+  .dn-sec h3{font-size:16px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .dn-sec h3 .dn-num{width:26px;height:26px;border-radius:8px;background:var(--brand-soft);color:var(--brand-strong);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+  .dn-sec p{color:var(--muted);font-size:13.5px;font-weight:400;line-height:1.7;margin:0 0 12px}
+  .dn-sec p b,.dn-sec li b{color:var(--ink);font-weight:600}
+  .dn-sec p code,.dn-sec li code{font-family:"Poppins",system-ui,sans-serif;font-size:12px;background:var(--surface2);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--brand-strong);font-weight:600}
+  .dn-sec ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .dn-sec li{color:var(--muted);font-size:13.5px;font-weight:400;line-height:1.65;padding-left:16px;position:relative}
+  .dn-sec li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:2px;background:var(--brand-hover)}
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .swatch{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--surface)}
+  .swatch i{display:block;height:40px}
+  .swatch .sw-meta{padding:8px 11px 10px}
+  .swatch b{font-size:12.5px;font-weight:600;display:block;line-height:1.35;color:var(--ink)}
+  .swatch span{font-size:11.5px;color:var(--faint);font-weight:500;font-variant-numeric:tabular-nums;line-height:1.45;display:block}
+  .dn-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+  .dn-table th,.dn-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .dn-table th{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .dn-table td{color:var(--muted);font-weight:400;line-height:1.55}
+  .dn-table td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+  .dn-table code{font-family:"Poppins",system-ui,sans-serif;font-size:12px;background:var(--surface2);padding:1px 6px;border-radius:6px;color:var(--brand-strong);font-weight:600}
+  .type-spec{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+  .type-spec .ts-poppins-bold{font-weight:700;font-size:24px;line-height:1.2;color:var(--ink)}
+  .type-spec .ts-poppins-body{font-weight:400;font-size:14.5px;color:var(--muted);margin-top:7px;line-height:1.6}
+  .type-spec .ts-label{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:13px}
+  .dn-wide{grid-column:1/-1}
+
+  body.compact .cand{padding:14px 18px 12px}
+  body.compact .cand-grid{row-gap:10px}
+  body.compact .skills{display:none}
+  body.compact .metrics{padding:10px 4px}
+
+  /* Bulk bar */
+  .bulk-bar{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:#1f2937;color:#fff;border-radius:99px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:8px;padding:9px 10px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 24px);transition:transform .25s ease,opacity .25s ease;opacity:0;visibility:hidden;pointer-events:none}
+  .bulk-bar.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
+  .bulk-bar .n{font-weight:600;font-size:13.5px;padding:0 8px;white-space:nowrap}
+  .bulk-bar .act.view{background:rgba(255,255,255,.13);color:#fff;border-color:transparent}
+  .bulk-bar .act:disabled{opacity:.4}
+
+  /* Drawer + modal */
+  .overlay{position:fixed;inset:0;background:rgba(15,23,32,.52);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(460px,100vw);background:var(--surface);z-index:80;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto;box-shadow:var(--shadow-lg);padding:24px 24px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .drawer.show{transform:translateX(0)}
+  .drawer-head{display:flex;gap:14px;align-items:flex-start}
+  .icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);color:var(--muted);flex:none;transition:color .15s,border-color .15s}
+  .icon-btn svg{width:17px;height:17px}
+  .icon-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+  .drawer h2{font-size:20px;line-height:1.25}
+  .drawer .role{color:var(--muted);font-weight:400;font-size:13.5px;margin-top:3px;line-height:1.5}
+  .drawer-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 4px}
+  .drawer-actions .act{justify-content:center;padding:10px 4px;font-size:12.5px}
+  .drawer h3.sec{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin:26px 0 12px}
+  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .detail{background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+  .detail span{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);display:block;line-height:1.45}
+  .detail b{font-size:14px;font-weight:600;display:block;margin-top:3px;line-height:1.4;color:var(--ink)}
+  .detail.wide{grid-column:1/-1}
+  .detail p{margin:4px 0 0;font-size:13.5px;font-weight:400;color:var(--muted);line-height:1.6}
+  .summary{color:var(--muted);font-weight:400;font-size:14px;line-height:1.7;margin:0}
+  .stars{display:flex;gap:4px}
+  .stars button{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;color:var(--faint)}
+  .stars button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+  .stars button.on{color:#d97706}
+  .stars button.on svg{fill:var(--amber-brand);stroke:#d97706}
+  textarea.input{resize:vertical;min-height:88px;font-weight:400;line-height:1.6}
+  .interview-box{background:var(--violet-soft);border-radius:14px;padding:15px 17px;margin-top:16px}
+  .interview-box b{color:var(--violet);display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:600}
+  .interview-box b svg{width:16px;height:16px}
+  .interview-box p{margin:5px 0 0;font-size:13.5px;font-weight:400;color:var(--muted);line-height:1.6}
+
+  .modal-wrap{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px}
+  .modal-wrap.show{display:grid}
+  .modal{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);width:min(560px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;padding:24px;position:relative;z-index:2}
+  .modal.wide{width:min(840px,100%)}
+  .modal h2{font-size:19px}
+  .modal .sub{color:var(--muted);font-weight:400;font-size:13.5px;margin:5px 0 0;line-height:1.55}
+  .modal-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-grid .full{grid-column:1/-1}
+  .slot-row{display:flex;gap:8px;flex-wrap:wrap}
+  .slot{padding:9px 16px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--muted);font-weight:500;font-size:13.5px;min-height:40px;transition:background .15s,color .15s,border-color .15s}
+  .slot:hover{color:var(--ink);border-color:var(--faint)}
+  .slot.active{background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:600}
+  .modal-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}
+  .compare-scroll{overflow-x:auto}
+  table.compare{border-collapse:collapse;width:100%;min-width:540px;font-size:13.5px}
+  table.compare th,table.compare td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;color:var(--muted);line-height:1.55}
+  table.compare th:first-child,table.compare td:first-child{color:var(--faint);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;width:140px}
+  table.compare thead th{font-size:15px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink)}
+  .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:99px;padding:4px;gap:4px}
+  .seg button{flex:1;padding:9px;border-radius:99px;font-weight:500;font-size:13.5px;color:var(--muted);min-height:40px}
+  .seg button.active{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+
+  .toast{position:fixed;left:50%;transform:translate(-50%,160%);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:120;background:#1f2937;color:#fff;border-radius:14px;box-shadow:var(--shadow-lg);padding:13px 18px;display:flex;gap:16px;align-items:center;font-weight:500;font-size:13.5px;line-height:1.5;width:max-content;max-width:calc(100vw - 28px);transition:transform .25s ease,opacity .25s ease;opacity:0;visibility:hidden;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
+  .toast button{color:var(--brand);font-weight:700;padding:6px 2px;min-height:36px}
+  .mobile-nav{display:none}
+
+  @media (max-width:1240px){
+    .content{grid-template-columns:minmax(0,1fr)}
+    .rail{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+  }
+  @media (max-width:1020px){
+    .job-bar{grid-template-columns:1fr;gap:20px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:900px){
+    .sidebar{display:none}
+    main{padding:0 16px 124px}
+    .topbar{display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:40;margin:0 -16px;padding:11px 16px;background:var(--header);border-bottom:1px solid var(--side-line)}
+    .topbar .brand-name{font-size:15.5px}
+    .topbar .brand-sub{color:var(--side-muted)}
+    .topbar .brand-mark{width:38px;height:38px;border-radius:11px}
+    .topbar .brand-mark svg{width:23px;height:23px}
+    .topbar .spacer{flex:1}
+    .crumb{margin-top:18px}
+    .page-head{margin-top:8px;gap:16px}
+    .page-head h1{font-size:25px}
+    .head-actions{margin-left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .head-actions .btn{padding:10px 12px;white-space:nowrap}
+    .head-actions .btn.primary{grid-column:1/-1;order:-1}
+    .toolbar{top:68px;padding:14px}
+    .tabs{width:100%}
+    .tab{flex:1;justify-content:center;padding:8px 10px}
+    .toolbar-row select{flex:1;min-width:calc(50% - 5px)}
+    .search{flex-basis:100%}
+    .toolbar-row .grow-label{margin-left:0;width:100%}
+    .design-notes{padding:24px 20px}
+    .dn-grid{grid-template-columns:1fr;gap:26px}
+    .dn-table td:first-child{white-space:normal}
+    .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:500;color:var(--muted);padding:7px 2px;border-radius:11px;min-height:52px}
+    .mobile-nav button.active{color:var(--brand-strong);background:var(--brand-soft);font-weight:600}
+    .bulk-bar{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .toast{bottom:calc(148px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media (max-width:640px){
+    .kpis{gap:10px}
+    .kpi{padding:14px;gap:10px}
+    .kpi-label{font-size:12.5px}
+    .kpi-ic{width:38px;height:38px;border-radius:11px}
+    .kpi-num{font-size:21px}
+    .kpi-sub{display:none}
+    .job-bar{padding:18px}
+    .cand{padding:17px 16px 14px}
+    .cand-grid{column-gap:10px;row-gap:12px}
+    .cand-who{gap:11px}
+    .cand-who .avatar{width:42px;height:42px}
+    .metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 4px;row-gap:0}
+    .metrics .cell{padding:9px 13px;border-left:0}
+    .metrics .cell:nth-child(even){border-left:1px solid var(--line)}
+    .metrics .cell:nth-child(n+3){border-top:1px solid var(--line)}
+    .actions{margin-left:0;width:100%;justify-content:stretch}
+    .actions .act{flex:1 1 28%;padding:9px 8px}
+    .drawer-actions{grid-template-columns:repeat(2,1fr)}
+    .form-grid{grid-template-columns:1fr}
+    .modal{padding:20px}
+    .rail{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+      <div>
+        <div class="brand-name">Timetappers<span>.com</span></div>
+        <div class="brand-sub">Career growth platform</div>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Recruiter">
+      <div class="nav-label">Hiring</div>
+      <button class="nav-btn" data-nav="dashboard"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+      <button class="nav-btn" data-nav="jobs"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Jobs</button>
+      <button class="nav-btn active" data-nav="applicants"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Applicants<span class="count" id="navApplicantCount">–</span></button>
+      <button class="nav-btn" data-nav="interviews"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Interviews<span class="count" id="navInterviewCount">–</span></button>
+      <button class="nav-btn" data-nav="talent"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Talent pool</button>
+      <div class="nav-label">Workspace</div>
+      <button class="nav-btn" data-nav="reports"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>Reports</button>
+      <button class="nav-btn" data-nav="settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>Settings</button>
+      <button class="nav-btn" data-nav="design"><svg class="ic" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.6"/><circle cx="17.5" cy="10.5" r="1.6"/><circle cx="8.5" cy="7.5" r="1.6"/><circle cx="6.5" cy="12.5" r="1.6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.2-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h2c3 0 5.6-2.5 5.6-5.6C22 5.9 17.5 2 12 2Z"/></svg>Design notes</button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-tip"><b>Recruiter tip</b>Select 2–3 candidates with the checkboxes to compare CTC, tenure and experience side by side.</div>
+      <div class="profile">
+        <div class="avatar sm" style="background:linear-gradient(140deg,#0f766e,#14b8a6)">PS</div>
+        <div class="who"><b>Priya Sharma</b><span>Senior Recruiter</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="top">
+    <div class="topbar">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+      <div><div class="brand-name">Timetappers<span>.com</span></div><div class="brand-sub">Recruiter dashboard</div></div>
+      <div class="spacer"></div>
+      <button class="icon-btn" data-nav="settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button>
+    </div>
+
+    <div class="crumb"><span>Jobs</span><span aria-hidden="true">›</span><span id="crumbJob">Senior Product Designer</span><span aria-hidden="true">›</span><b>Applicants</b></div>
+    <div class="page-head">
+      <div>
+        <h1>Applicants</h1>
+        <p class="page-sub">Review candidates, compare CTC, tenure and reasons for change — then shortlist, hold, reject or schedule an interview in one tap.</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn" data-nav="design"><svg class="ic" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.6"/><circle cx="17.5" cy="10.5" r="1.6"/><circle cx="8.5" cy="7.5" r="1.6"/><circle cx="6.5" cy="12.5" r="1.6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.2-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h2c3 0 5.6-2.5 5.6-5.6C22 5.9 17.5 2 12 2Z"/></svg>Design notes</button>
+        <button class="btn" id="exportBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Export CSV</button>
+        <button class="btn primary" id="addBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add candidate</button>
+      </div>
+    </div>
+
+    <section class="card job-bar" aria-label="Job and pipeline">
+      <div class="job-select-wrap">
+        <label class="field-label" for="jobSelect">Viewing applicants for</label>
+        <select class="input" id="jobSelect">
+          <option value="designer">Senior Product Designer</option>
+          <option value="frontend">Frontend Developer</option>
+          <option value="talent">Talent Acquisition Specialist</option>
+          <option value="all">All open roles</option>
+        </select>
+        <div class="job-meta" style="margin-top:11px" id="jobMeta"></div>
+      </div>
+      <div class="pipeline">
+        <div class="pipeline-head"><span>Hiring pipeline</span><span id="pipelineTotal"></span></div>
+        <div class="pipeline-bar" id="pipelineBar" role="group" aria-label="Filter by pipeline stage"></div>
+        <div class="pipeline-legend" id="pipelineLegend"></div>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+    <section class="card toolbar" aria-label="Search and filters">
+      <div class="tabs" id="statusTabs" role="tablist" aria-label="Candidate status"></div>
+      <div class="toolbar-row">
+        <div class="search">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="input" id="searchInput" type="search" placeholder="Search name, company, skill or location…" aria-label="Search candidates">
+        </div>
+        <select class="input" id="locationFilter" aria-label="Filter by location"></select>
+        <select class="input" id="expFilter" aria-label="Filter by experience">
+          <option value="all">Experience: All</option>
+          <option value="0-3">0–3 years</option>
+          <option value="3-6">3–6 years</option>
+          <option value="6-9">6–9 years</option>
+          <option value="9-99">9+ years</option>
+        </select>
+        <select class="input" id="sortSelect" aria-label="Sort candidates">
+          <option value="match">Sort: Best match</option>
+          <option value="recent">Sort: Recently applied</option>
+          <option value="exp">Sort: Most experience</option>
+          <option value="ctc">Sort: Lowest expected CTC</option>
+          <option value="tenure">Sort: Longest tenure</option>
+        </select>
+        <span class="grow-label" id="resultCount"></span>
+      </div>
+    </section>
+
+    <div class="content">
+      <section aria-label="Candidate list">
+        <div class="list-head">
+          <h2 id="listTitle">All applicants</h2>
+          <span class="showing" id="listShowing"></span>
+          <label class="select-all"><input type="checkbox" id="selectAll"> Select all shown</label>
+        </div>
+        <div class="col-head" aria-hidden="true">
+          <span></span><span>Candidate</span><span>Exp.</span><span>Location</span><span>CTC cur. → exp.</span><span>Tenure</span><span>Reason for change</span><span style="text-align:center">Match</span>
+        </div>
+        <div class="candidate-list" id="candidateList"></div>
+      </section>
+
+      <aside class="rail" id="rail">
+        <section class="card rail-card" aria-label="Upcoming interviews">
+          <h3><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Upcoming interviews</h3>
+          <p class="rail-sub">Scheduled candidates appear here automatically.</p>
+          <div id="upcomingList"></div>
+        </section>
+        <section class="card rail-card" aria-label="Needs attention">
+          <h3><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Needs attention</h3>
+          <div id="attentionList"></div>
+        </section>
+        <section class="card rail-card" id="insightsCard" aria-label="Hiring insights">
+          <h3><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>Hiring insights</h3>
+          <div class="insight-grid" id="insightGrid"></div>
+          <h3 style="margin-top:20px;font-size:14px">Applicant sources</h3>
+          <div id="sourceList"></div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="card design-notes" id="designNotes" aria-label="Design notes">
+      <div class="dn-head">
+        <div>
+          <h2>Design notes</h2>
+          <p class="dn-intro">How this recruiter dashboard was designed for Timetappers.com — matched to the company's own brand (Poppins type, amber clock logo, teal actions, dark slate text) and laid out as a clean professional dashboard: white sidebar and cards on a light neutral canvas, one clear hierarchy, consistent 8-point spacing, pill buttons and no decorative clutter, with every colour, font, spacing value and component used above, and why each choice was made. The goal throughout: a recruiter should be able to scan 16 applicants, compare CTC, tenure and reasons for change, and take a decision (Hold / Shortlist / Reject / Schedule) without hunting for anything.</p>
+        </div>
+      </div>
+
+      <div class="dn-grid">
+        <div class="dn-sec dn-wide">
+          <h3><span class="dn-num">1</span>Colours</h3>
+          <p>The palette is taken directly from the <b>Timetappers.com brand</b>: a warm <b>amber</b> identity (the thin-line clock logo), <b>teal</b> for primary actions, <b>dark slate</b> text, and white cards on a light neutral canvas. Amber is used sparingly — logo, count badges, Hold — so it stays a brand accent rather than washing over the whole screen; deep teal is reserved for the main “go” actions so they are unmistakable; slate and quiet grey borders keep dense hiring data crisp and readable. Nothing here is an invented dashboard theme — a recruiter moving from timetappers.com into this dashboard sees the same brand.</p>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#fbbf24"></i><div class="sw-meta"><b>Brand Amber</b><span>#FBBF24 · logo, count badges, Hold</span></div></div>
+            <div class="swatch"><i style="background:#2dd4bf"></i><div class="sw-meta"><b>Brand Teal</b><span>#2DD4BF · accents, match ring, dark-mode primary</span></div></div>
+            <div class="swatch"><i style="background:#14b8a6"></i><div class="sw-meta"><b>Teal Hover</b><span>#14B8A6 · pipeline, match ring, borders</span></div></div>
+            <div class="swatch"><i style="background:#0f766e"></i><div class="sw-meta"><b>Teal Strong</b><span>#0F766E · primary buttons, teal text, focus rings</span></div></div>
+            <div class="swatch"><i style="background:#e6f7f3"></i><div class="sw-meta"><b>Teal Soft</b><span>#E6F7F3 · skill chips, shortlist tint, active nav</span></div></div>
+            <div class="swatch"><i style="background:#1f2937"></i><div class="sw-meta"><b>Dark Slate</b><span>#1F2937 · text, active tab, toast</span></div></div>
+            <div class="swatch"><i style="background:#f7f9f8"></i><div class="sw-meta"><b>Page Canvas</b><span>#F7F9F8 · light neutral background</span></div></div>
+            <div class="swatch"><i style="background:#fef6e0"></i><div class="sw-meta"><b>Amber Soft</b><span>#FEF6E0 · logo tile, recruiter tip</span></div></div>
+            <div class="swatch"><i style="background:#ffffff"></i><div class="sw-meta"><b>Card Surface</b><span>#FFFFFF · candidate &amp; panel cards</span></div></div>
+            <div class="swatch"><i style="background:#52606e"></i><div class="sw-meta"><b>Muted (body)</b><span>#52606E</span></div></div>
+            <div class="swatch"><i style="background:#7c8a97"></i><div class="sw-meta"><b>Faint (labels)</b><span>#7C8A97</span></div></div>
+            <div class="swatch"><i style="background:#e3e9ec"></i><div class="sw-meta"><b>Border / Line</b><span>#E3E9EC · quiet card &amp; divider borders</span></div></div>
+          </div>
+          <p><b>Logo:</b> the Timetappers.com mark is reproduced as a thin-line amber clock face in a soft amber tile beside the slate Poppins 700 wordmark “Timetappers” with an amber “.com”, on a clean white sidebar — the same identity as the company site, in both the desktop sidebar and the mobile top bar, with contrast a recruiter can read all day. The page title sits directly on the light canvas with actions aligned to its right, so the first screen is content, not decoration. Primary buttons (Add candidate, confirm actions, selected time slots) are deep teal <code>#0F766E</code> with white text; bright brand teal <code>#2DD4BF</code> carries accents and the dark-mode primary; amber <code>#FBBF24</code> is kept for the logo, nav count badges and the Hold state.</p>
+          <p><b>Status colours are semantic</b> — each decision has one colour everywhere it appears (button, pill, pipeline bar, KPI), so a recruiter learns the system once. Colour is never used alone: every status also has an icon and a text label, for colour-blind users. At rest, buttons use a soft tint; once a status is applied the button fills solid, so the current decision is obvious at a glance.</p>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#2563eb"></i><div class="sw-meta"><b>New — Blue</b><span>#2563EB · soft #E8EFFD</span></div></div>
+            <div class="swatch"><i style="background:#14b8a6"></i><div class="sw-meta"><b>Shortlist — Teal</b><span>#14B8A6 · soft #E6F7F3 · solid #0F766E</span></div></div>
+            <div class="swatch"><i style="background:#fbbf24"></i><div class="sw-meta"><b>Hold — Brand Amber</b><span>#FBBF24 · soft #FEF3C7 · text #92400E</span></div></div>
+            <div class="swatch"><i style="background:#6d4fc4"></i><div class="sw-meta"><b>Schedule — Violet</b><span>#6D4FC4 · soft #EFEBFB</span></div></div>
+            <div class="swatch"><i style="background:#be2a41"></i><div class="sw-meta"><b>Reject — Rose</b><span>#BE2A41 · soft #FDEEF1</span></div></div>
+          </div>
+          <ul>
+            <li><b>Why these status hues:</b> brand teal = proceed (shortlist), brand amber = pause and wait (hold), rose = stop, violet = a future event (interview) so it never clashes with “proceed”, blue = untouched/new. The two most-used decisions carry the company's own colours, and the rest match conventions recruiters already know from other ATS tools, so there is nothing new to learn.</li>
+            <li><b>Avatar gradients:</b> each candidate gets one of 8 two-stop gradients drawn from the brand family (deep teal, amber/bronze, dark slate, cyan-teal) with initials — people are recognisable while scanning, without needing photos, and the list still reads as one branded product.</li>
+            <li><b>Match ring:</b> teal at 90%+, brand amber at 82–89%, deep amber below 82% — the strongest profiles literally stand out first.</li>
+            <li><b>Dark mode:</b> a full parallel palette built on the brand slate (background <code>#0F1622</code>, cards <code>#1A2433</code>, ink <code>#F3F6F8</code>, with amber <code>#FBBF24</code> and teal <code>#2DD4BF</code> kept exact) follows the system setting and can be forced in Settings — because recruiters often screen in the evening.</li>
+          </ul>
+        </div>
+
+        <div class="dn-sec">
+          <h3><span class="dn-num">2</span>Fonts</h3>
+          <p>The dashboard uses the <b>exact company font from timetappers.com — Poppins</b> — for every piece of text: headings, candidate names, numbers, body copy, labels, buttons and data. No second display or body family is loaded, so the dashboard reads as the same product as the company site.</p>
+          <div class="type-spec">
+            <div class="ts-poppins-bold">Poppins 700 — headings &amp; numbers</div>
+            <div class="ts-poppins-body">Poppins 400 / 500 / 600 — body text, labels, buttons and data. The quick brown fox jumps over 16 applicants, ₹28 LPA, 6.5 yrs.</div>
+            <div class="ts-label">Poppins · 400 Regular · 500 Medium · 600 SemiBold · 700 Bold</div>
+          </div>
+          <ul>
+            <li><b>Poppins 700 (Bold)</b> for the page title, wordmark, KPI numbers and section headings — the things a recruiter scans for first.</li>
+            <li><b>Poppins 600 (SemiBold)</b> for candidate names, buttons, status pills, field labels and values that must be found quickly.</li>
+            <li><b>Poppins 500 (Medium)</b> for navigation, tabs, chips and secondary emphasis.</li>
+            <li><b>Poppins 400 (Regular)</b> for body copy, reasons for change, summaries and longer reading text.</li>
+            <li><b>Four Poppins weights (400 / 500 / 600 / 700)</b> are loaded — hierarchy comes from size, weight and spacing, so nothing needs a second typeface and the page stays light.</li>
+          </ul>
+          <table class="dn-table">
+            <tr><th>Element</th><th>Size / weight</th><th>Why</th></tr>
+            <tr><td>Page title “Applicants”</td><td>28px Poppins 700 (25px mobile)</td><td>One clear anchor per screen</td></tr>
+            <tr><td>KPI numbers</td><td>24px Poppins 700</td><td>Pipeline health readable from a distance</td></tr>
+            <tr><td>Candidate name</td><td>16px Poppins 600</td><td>Primary scan target in each card</td></tr>
+            <tr><td>Buttons / nav / pills</td><td>13–14px Poppins 500–600</td><td>Actions stay clear inside rounded pills</td></tr>
+            <tr><td>Body / data</td><td>14.5px Poppins 400, 1.55 line-height</td><td>Comfortable for long lists</td></tr>
+            <tr><td>Secondary text</td><td>13–14.5px Poppins 400–500</td><td>Role, company, reason for change</td></tr>
+            <tr><td>Field labels</td><td>10.5–11px Poppins 600, uppercase, +0.07–0.1em tracking</td><td>Labels recede; values stand out</td></tr>
+          </table>
+        </div>
+
+        <div class="dn-sec">
+          <h3><span class="dn-num">3</span>Spacing, shape &amp; layout</h3>
+          <p>The layout is a <b>clean professional SaaS dashboard</b> in the company's colours: a white sidebar, a plain title row with actions aligned right, white cards on a light neutral canvas, pill-shaped buttons and status pills, hairline borders with barely-there shadows, and generous whitespace between groups. Everything sits on an <b>8-point spacing rhythm</b> (8 · 10 · 12 · 14 · 16 · 20 · 24 · 32) — related items sit close, groups get air, and every card edge lines up, so a dense dashboard still feels calm and ordered.</p>
+          <table class="dn-table">
+            <tr><th>Token</th><th>Value</th><th>Where / why</th></tr>
+            <tr><td>Page padding</td><td>32px sides (16px mobile)</td><td>Breathing room without wasting width</td></tr>
+            <tr><td>Card padding</td><td>20–24px</td><td>Data-dense but never cramped</td></tr>
+            <tr><td>Gap between cards</td><td>16–20px</td><td>Each candidate reads as one unit</td></tr>
+            <tr><td>Sidebar / right rail</td><td>240px / 300px</td><td>Nav and insights fixed; list gets the rest</td></tr>
+            <tr><td>Max content width</td><td>1440px</td><td>Uses wide monitors, stops lines getting too long</td></tr>
+            <tr><td>Corner radius</td><td>Cards 16px · inputs &amp; metric panel 12–13px · nav 10px · buttons &amp; pills 99px</td><td>Rounded but restrained; pills read as “action/status”, cards as “content”</td></tr>
+            <tr><td>Touch targets</td><td>38–44px minimum height</td><td>Every action is comfortably tappable on mobile</td></tr>
+            <tr><td>Shadows</td><td>Hairline border + one soft shadow; deeper only on hover, drawer and modals</td><td>Structure comes from alignment, not decoration</td></tr>
+          </table>
+          <ul>
+            <li><b>Layout:</b> fixed white sidebar with the amber clock logo (navigation) + main column (title and actions → job selector with pipeline → KPI cards → sticky filter card → candidate cards) + right rail (upcoming interviews, needs attention, insights), all in Poppins with pill buttons throughout. The recruiter’s eye flows top-down from “which job?” to “who?” to “decide”, and the rail answers “what’s next?” without leaving the page.</li>
+            <li><b>Candidate card structure:</b> name, role and skills on the first row with the match ring at the right; experience, location, CTC and tenure as four evenly divided, labelled columns in one quiet panel (never squeezed or wrapped mid-value); the reason for change on its own full-width line; then status, source and the four decision buttons on a separated footer row. Every card is identical in structure, so scanning down the list is effortless.</li>
+            <li><b>Sticky toolbar:</b> search and filters stay pinned while scrolling a long list, so refining never means scrolling back to the top.</li>
+            <li><b>Responsive:</b> below 1240px the rail drops under the list; the candidate metric panel is always a labelled 4-column grid that becomes 2 columns on phones instead of squeezing; below 900px the sidebar becomes a white top bar with the same amber logo + bottom tab bar, exactly where thumbs expect navigation. Nothing scrolls sideways.</li>
+            <li><b>Density setting:</b> Comfortable / Compact in Settings — high-volume recruiters can tighten card padding and hide skill chips to see more candidates per screen.</li>
+          </ul>
+        </div>
+
+        <div class="dn-sec dn-wide">
+          <h3><span class="dn-num">4</span>Components — and why each one exists</h3>
+          <table class="dn-table">
+            <tr><th>Component</th><th>What it does</th><th>Design reasoning</th></tr>
+            <tr><td>Job selector + pipeline bar</td><td>Switch role; see New / Shortlisted / Hold / Scheduled / Rejected as one segmented bar</td><td>The whole funnel in one glance; every segment is clickable to filter, so the chart <em>is</em> the control</td></tr>
+            <tr><td>KPI cards</td><td>Total, new, shortlisted, scheduled counts</td><td>Answers “how much work is left?” before reading a single name; each card also filters the list</td></tr>
+            <tr><td>Status tabs + search + filters + sort</td><td>Filter by status, location, experience; search name/company/skill; sort by match, recency, experience, CTC, tenure</td><td>Recruiters think in these exact dimensions; sorting by lowest expected CTC or longest tenure supports real shortlisting decisions</td></tr>
+            <tr><td>Candidate card</td><td>Name, designation, company, experience, location, current → expected CTC with % hike, tenure, reason for change, skills, match %</td><td>Every field from the brief on one card — no click needed to make a first decision. CTC shows the hike % in deep amber because budget fit is usually the deciding factor</td></tr>
+            <tr><td>Action buttons</td><td>Shortlist · Schedule · Hold · Reject (+ View profile)</td><td>The four required decisions, always visible, colour-coded, one tap each. The applied status fills solid so state is never ambiguous</td></tr>
+            <tr><td>Match ring</td><td>Circular % score per candidate</td><td>A ring is faster to compare than a number in a column; colour thresholds surface the best fits first</td></tr>
+            <tr><td>Profile drawer</td><td>Full details, summary, star rating, recruiter notes, interview info</td><td>Slides over the list so context is never lost — close it and you are exactly where you were</td></tr>
+            <tr><td>Schedule modal</td><td>Date, time slots, interview type, interviewer, duration</td><td>Preset time slots prevent typing errors; scheduling instantly moves the candidate to “Scheduled” and into Upcoming interviews</td></tr>
+            <tr><td>Bulk bar + compare</td><td>Select 2–3 candidates to compare side by side, or act on many at once</td><td>Shortlisting is comparative — CTC, tenure and experience aligned in one table beats opening three profiles</td></tr>
+            <tr><td>Right rail</td><td>Upcoming interviews, needs-attention alerts, hiring insights, applicant sources</td><td>Surfaces what needs action next (e.g. unreviewed or stale candidates) instead of making the recruiter hunt</td></tr>
+            <tr><td>Add candidate + Export CSV</td><td>Manually add an applicant; download the current list</td><td>Covers walk-ins/referrals and sharing with hiring managers outside the tool</td></tr>
+            <tr><td>Toast with Undo</td><td>Confirms every status change, with one-tap undo</td><td>Fast actions must also be safe actions — a misclick on Reject is recoverable</td></tr>
+            <tr><td>Empty state</td><td>Friendly message + reset when filters match nobody</td><td>Never a dead end; always one click back to the full list</td></tr>
+          </table>
+        </div>
+
+        <div class="dn-sec">
+          <h3><span class="dn-num">5</span>Interaction &amp; accessibility</h3>
+          <ul>
+            <li><b>Icons:</b> one consistent 18px line-icon set (2px stroke, rounded caps) — check, pause, cross and calendar for the four decisions, so actions are recognisable before reading the label.</li>
+            <li><b>Feedback:</b> hover lifts cards, buttons press down 1px, the current status fills solid, and every change confirms with a toast. The interface always answers “did that work?”</li>
+            <li><b>Keyboard &amp; focus:</b> visible deep-teal focus rings, Esc closes drawer/modals, real buttons and labels throughout for screen readers.</li>
+            <li><b>Motion:</b> short 0.12–0.28s transitions only, and all animation respects <code>prefers-reduced-motion</code>.</li>
+            <li><b>Contrast:</b> body text and status colours are chosen to stay readable on their soft tints in both light and dark themes.</li>
+          </ul>
+        </div>
+
+        <div class="dn-sec">
+          <h3><span class="dn-num">6</span>Design principles</h3>
+          <ul>
+            <li><b>Decide without digging:</b> every field needed for a first decision — experience, company, designation, location, CTC, tenure, reason for change — is on the card itself.</li>
+            <li><b>One colour, one meaning:</b> amber for brand identity and Hold, teal for primary actions and Shortlist, dark slate for text and structure, white and light grey for surfaces. Nothing is coloured “for decoration”, and no surface is tinted just to fill space.</li>
+            <li><b>Hierarchy over decoration:</b> size, weight and spacing do the organising; borders and shadows stay quiet.</li>
+            <li><b>Fast but forgiving:</b> one-tap decisions, bulk actions and compare for speed — undo and clear current-state fills for safety.</li>
+            <li><b>Same product, every screen:</b> identical components reflow from wide desktop to phone, so a recruiter checking applicants on mobile sees the same system, not a stripped-down version.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="mobile-nav" aria-label="Recruiter">
+  <button data-nav="applicants" class="active"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Applicants</button>
+  <button data-nav="interviews"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Interviews</button>
+  <button data-nav="talent"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Talent pool</button>
+  <button data-nav="reports"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg>Reports</button>
+</nav>
+
+<div class="bulk-bar" id="bulkBar" role="region" aria-label="Bulk actions"></div>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Candidate profile" aria-hidden="true"></aside>
+<div class="modal-wrap" id="modalWrap"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+  var DAY = 86400000;
+  function isoOffset(days){ var d = new Date(Date.now() + days*DAY); return d.toISOString().slice(0,10); }
+  function fmtDate(iso){
+    var d = new Date(iso + "T00:00:00");
+    return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function initials(name){ return name.split(/\s+/).map(function(w){return w[0];}).slice(0,2).join("").toUpperCase(); }
+  function money(v){ return "₹" + (Number.isInteger(v) ? v : v.toFixed(1)) + " LPA"; }
+  function yrs(v){ return (Number.isInteger(v) ? v : v.toFixed(1)) + " yrs"; }
+
+  var JOBS = {
+    designer:{title:"Senior Product Designer", meta:["Bengaluru · Hybrid","2 openings","Hiring manager: Design Lead","Posted 18 days ago"]},
+    frontend:{title:"Frontend Developer", meta:["Remote · India","1 opening","Hiring manager: Eng. Manager","Posted 12 days ago"]},
+    talent:{title:"Talent Acquisition Specialist", meta:["Mumbai · On-site","1 opening","Hiring manager: HR Lead","Posted 9 days ago"]},
+    all:{title:"All open roles", meta:["3 open roles","4 openings","Design · Engineering · HR"]}
+  };
+
+  var STATUS = {
+    new:{label:"New", color:"#2563eb"},
+    shortlisted:{label:"Shortlisted", color:"#14b8a6"},
+    hold:{label:"On Hold", color:"#fbbf24"},
+    scheduled:{label:"Scheduled", color:"#6d4fc4"},
+    rejected:{label:"Rejected", color:"#c62f45"}
+  };
+
+  var AVATAR_BG = [
+    "linear-gradient(140deg,#0f766e,#14b8a6)","linear-gradient(140deg,#b45309,#d97706)",
+    "linear-gradient(140deg,#1f2937,#4b5563)","linear-gradient(140deg,#0e7490,#0891b2)",
+    "linear-gradient(140deg,#92400e,#b45309)","linear-gradient(140deg,#115e59,#0f766e)",
+    "linear-gradient(140deg,#374151,#6b7280)","linear-gradient(140deg,#a16207,#ca8a04)"
+  ];
+
+  var candidates = [
+    {id:1,job:"designer",name:"Ananya Mehta",designation:"Senior Product Designer",company:"FinEdge Technologies",location:"Bengaluru",exp:6.5,ctc:22,expected:28,tenure:2.8,reason:"Seeking product ownership and a team where design drives roadmap decisions.",skills:["Figma","Design Systems","UX Research","Prototyping"],match:94,appliedDays:1,source:"LinkedIn",notice:"30 days",education:"B.Des, Communication Design",status:"new",rating:5,notes:"",email:"ananya.mehta@example.com"},
+    {id:2,job:"designer",name:"Rohit Verma",designation:"Product Designer",company:"ShopKart",location:"Hyderabad",exp:4,ctc:14,expected:19,tenure:1.6,reason:"Current role is execution-heavy; wants end-to-end product work.",skills:["Figma","Mobile UX","A/B Testing"],match:89,appliedDays:2,source:"Referral",notice:"15 days",education:"B.Tech, Computer Science",status:"shortlisted",rating:4,notes:"Strong mobile portfolio. Ask about experimentation process.",email:"rohit.verma@example.com"},
+    {id:3,job:"designer",name:"Sneha Kulkarni",designation:"Lead UX Designer",company:"HealthBridge",location:"Pune",exp:8,ctc:28,expected:34,tenure:3.4,reason:"Looking for a leadership role with a larger design team.",skills:["UX Strategy","Research","Accessibility"],match:92,appliedDays:3,source:"TimeTappers",notice:"45 days",education:"M.Des, Interaction Design",status:"scheduled",rating:5,notes:"",email:"sneha.kulkarni@example.com",interview:{date:isoOffset(1),time:"11:00 AM",type:"Video call",interviewer:"Design Lead",duration:"45 min"}},
+    {id:4,job:"designer",name:"Arjun Nair",designation:"UI/UX Designer",company:"TravelNest",location:"Remote (India)",exp:3.5,ctc:11,expected:15,tenure:2.1,reason:"Wants to move from agency projects to a single product.",skills:["UI Design","Figma","Motion Design"],match:84,appliedDays:4,source:"Naukri",notice:"30 days",education:"B.Des, Visual Design",status:"new",rating:0,notes:"",email:"arjun.nair@example.com"},
+    {id:5,job:"designer",name:"Kavya Reddy",designation:"Senior UX Designer",company:"BankSphere",location:"Chennai",exp:7,ctc:24,expected:30,tenure:4.2,reason:"Growth has plateaued; seeking a senior individual-contributor path.",skills:["Fintech UX","Design Systems","Usability Testing"],match:90,appliedDays:5,source:"LinkedIn",notice:"60 days",education:"B.E., Information Science",status:"hold",rating:4,notes:"Excellent fit, but 60-day notice. Revisit after shortlist round.",email:"kavya.reddy@example.com"},
+    {id:6,job:"designer",name:"Vikram Singh",designation:"Product Designer",company:"EduSpark",location:"Delhi NCR",exp:5,ctc:16,expected:21,tenure:1.2,reason:"Team restructuring reduced the scope of the role.",skills:["EdTech","Web UX","Prototyping"],match:81,appliedDays:6,source:"Indeed",notice:"30 days",education:"B.Tech, Electronics",status:"new",rating:0,notes:"",email:"vikram.singh@example.com"},
+    {id:7,job:"designer",name:"Meera Joshi",designation:"UX Designer",company:"RetailIQ",location:"Mumbai",exp:2.5,ctc:9,expected:13,tenure:1.8,reason:"Relocating to Bengaluru and looking for a hybrid role.",skills:["Mobile UX","Wireframing","Figma"],match:78,appliedDays:7,source:"TimeTappers",notice:"15 days",education:"B.Des, Product Design",status:"new",rating:3,notes:"",email:"meera.joshi@example.com"},
+    {id:8,job:"designer",name:"Daniel Thomas",designation:"Principal Designer",company:"CloudWorks",location:"Bengaluru",exp:10,ctc:38,expected:46,tenure:5.1,reason:"Ready for a principal role; current organisation has no open ladder.",skills:["SaaS UX","Design Ops","Mentoring"],match:88,appliedDays:8,source:"Referral",notice:"90 days",education:"M.S., Human-Computer Interaction",status:"shortlisted",rating:5,notes:"Senior-most profile. Check budget band before final round.",email:"daniel.thomas@example.com"},
+    {id:9,job:"designer",name:"Ishita Kapoor",designation:"Product Designer",company:"FoodFleet",location:"Gurugram",exp:4.5,ctc:15,expected:20,tenure:0.9,reason:"Frequent priority shifts; wants a stable product roadmap.",skills:["Consumer UX","Research","Figma"],match:83,appliedDays:12,source:"LinkedIn",notice:"30 days",education:"B.Des, Communication Design",status:"rejected",rating:2,notes:"Portfolio did not show systems thinking for a senior role.",email:"ishita.kapoor@example.com"},
+    {id:10,job:"frontend",name:"Rahul Patil",designation:"Senior Frontend Developer",company:"FinEdge Technologies",location:"Pune",exp:6,ctc:24,expected:30,tenure:2.5,reason:"Seeking a product team with a stronger engineering culture.",skills:["React","TypeScript","Next.js"],match:91,appliedDays:2,source:"LinkedIn",notice:"30 days",education:"B.Tech, Computer Engineering",status:"new",rating:0,notes:"",email:"rahul.patil@example.com"},
+    {id:11,job:"frontend",name:"Priya Nair",designation:"Frontend Developer",company:"HealthBridge",location:"Remote (India)",exp:3,ctc:12,expected:16,tenure:1.4,reason:"Wants to specialise in design engineering.",skills:["React","CSS","Accessibility"],match:86,appliedDays:3,source:"TimeTappers",notice:"15 days",education:"B.Tech, Information Technology",status:"shortlisted",rating:4,notes:"",email:"priya.nair@example.com"},
+    {id:12,job:"frontend",name:"Amit Kumar",designation:"UI Developer",company:"ShopKart",location:"Delhi NCR",exp:5.5,ctc:18,expected:23,tenure:3,reason:"Looking for remote-first work and a clearer growth path.",skills:["JavaScript","Vue","UI Systems"],match:80,appliedDays:5,source:"Naukri",notice:"45 days",education:"B.C.A.",status:"new",rating:0,notes:"",email:"amit.kumar@example.com"},
+    {id:13,job:"frontend",name:"Sara Khan",designation:"Senior Frontend Engineer",company:"CloudWorks",location:"Hyderabad",exp:7.5,ctc:30,expected:36,tenure:2.2,reason:"Ready to lead frontend architecture decisions.",skills:["React","Performance","Testing"],match:93,appliedDays:1,source:"Referral",notice:"60 days",education:"B.Tech, Computer Science",status:"scheduled",rating:5,notes:"",email:"sara.khan@example.com",interview:{date:isoOffset(2),time:"3:00 PM",type:"Video call",interviewer:"Engineering Manager",duration:"60 min"}},
+    {id:14,job:"talent",name:"Neha Gupta",designation:"Senior Recruiter",company:"TalentBridge",location:"Mumbai",exp:5,ctc:13,expected:17,tenure:2.7,reason:"Wants to move from agency hiring to an in-house role.",skills:["Tech Hiring","Sourcing","ATS"],match:87,appliedDays:2,source:"LinkedIn",notice:"30 days",education:"M.B.A., Human Resources",status:"new",rating:0,notes:"",email:"neha.gupta@example.com"},
+    {id:15,job:"talent",name:"Karthik Rao",designation:"Talent Acquisition Specialist",company:"EduSpark",location:"Bengaluru",exp:3.5,ctc:9.5,expected:13,tenure:1.9,reason:"Seeking larger hiring volumes and employer-branding work.",skills:["Campus Hiring","Screening","LinkedIn Recruiter"],match:82,appliedDays:4,source:"Indeed",notice:"15 days",education:"B.B.A.",status:"hold",rating:3,notes:"Good screener; hold until volume plan is confirmed.",email:"karthik.rao@example.com"},
+    {id:16,job:"talent",name:"Divya Menon",designation:"HR Executive",company:"RetailIQ",location:"Chennai",exp:2,ctc:6.5,expected:9,tenure:1.1,reason:"Looking for a dedicated TA role instead of generalist HR.",skills:["Screening","Coordination","Onboarding"],match:76,appliedDays:6,source:"TimeTappers",notice:"Immediate",education:"M.B.A., Human Resources",status:"new",rating:0,notes:"",email:"divya.menon@example.com"}
+  ];
+
+  var state = { job:"designer", status:"all", search:"", location:"all", exp:"all", sort:"match", selected:{}, drawerId:null };
+  var nextId = 17;
+  var toastTimer = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var ICONS = {
+    check:'<svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+    pause:'<svg class="ic" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>',
+    x:'<svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+    cal:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+    eye:'<svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    users:'<svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    inbox:'<svg class="ic" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>',
+    pin:'<svg class="ic" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    brief:'<svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+    clock:'<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+  };
+
+  function byId(id){ return candidates.filter(function(c){return c.id===id;})[0]; }
+  function jobScope(){ return state.job==="all" ? candidates.slice() : candidates.filter(function(c){return c.job===state.job;}); }
+  function counts(list){
+    var n={all:list.length,new:0,shortlisted:0,hold:0,scheduled:0,rejected:0};
+    list.forEach(function(c){ n[c.status]++; });
+    return n;
+  }
+  function visible(){
+    var list = jobScope();
+    if(state.status!=="all") list = list.filter(function(c){return c.status===state.status;});
+    if(state.location!=="all") list = list.filter(function(c){return c.location===state.location;});
+    if(state.exp!=="all"){
+      var p=state.exp.split("-"), lo=+p[0], hi=+p[1];
+      list = list.filter(function(c){return c.exp>=lo && c.exp<hi || (hi===99 && c.exp>=lo);});
+    }
+    if(state.search){
+      var q=state.search.toLowerCase();
+      list = list.filter(function(c){
+        return (c.name+" "+c.company+" "+c.designation+" "+c.location+" "+c.skills.join(" ")).toLowerCase().indexOf(q)>-1;
+      });
+    }
+    var sorters={
+      match:function(a,b){return (b.match||0)-(a.match||0);},
+      recent:function(a,b){return a.appliedDays-b.appliedDays;},
+      exp:function(a,b){return b.exp-a.exp;},
+      ctc:function(a,b){return a.expected-b.expected;},
+      tenure:function(a,b){return b.tenure-a.tenure;}
+    };
+    return list.sort(sorters[state.sort]);
+  }
+  function appliedLabel(d){ return d===0?"today":d===1?"1 day ago":d<7?d+" days ago":Math.round(d/7)+" wk ago"; }
+  function matchRing(c){
+    if(c.match==null) return '<div class="match"><div class="match-ring"><span class="val">—</span></div><small>Match</small></div>';
+    var r=20, circ=2*Math.PI*r, off=circ*(1-c.match/100);
+    var col=c.match>=90?"var(--brand-hover)":c.match>=82?"var(--amber-brand)":"var(--amber)";
+    return '<div class="match" title="Profile match for this role"><div class="match-ring">'+
+      '<svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="'+r+'" fill="none" stroke="var(--surface3)" stroke-width="5"/>'+
+      '<circle cx="24" cy="24" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'"/></svg>'+
+      '<span class="val">'+c.match+'%</span></div><small>Match</small></div>';
+  }
+  function actionButtons(c){
+    function btn(action,cls,icon,label){
+      var current = (action===c.status) || (action==="schedule" && c.status==="scheduled");
+      return '<button class="act '+cls+(current?" is-current":"")+'" data-action="'+action+'" data-id="'+c.id+'" aria-label="'+label+' '+esc(c.name)+'">'+icon+label+'</button>';
+    }
+    return btn("shortlisted","shortlist",ICONS.check,"Shortlist")+
+           btn("schedule","schedule",ICONS.cal,c.status==="scheduled"?"Reschedule":"Schedule")+
+           btn("hold","hold",ICONS.pause,"Hold")+
+           btn("rejected","reject",ICONS.x,"Reject");
+  }
+
+  function renderJobBar(){
+    var job=JOBS[state.job];
+    $("crumbJob").textContent=job.title;
+    $("jobMeta").innerHTML='<span class="chip open"><span class="dot" style="background:var(--green)"></span>Open</span>'+
+      job.meta.map(function(m){return '<span class="chip">'+esc(m)+'</span>';}).join("");
+    var list=jobScope(), n=counts(list);
+    $("pipelineTotal").textContent=n.all+" applicants";
+    $("pipelineBar").innerHTML=Object.keys(STATUS).map(function(s){
+      if(!n[s]) return "";
+      return '<button style="flex:'+n[s]+';background:'+STATUS[s].color+'" data-status-filter="'+s+'" aria-label="Show '+STATUS[s].label+' candidates" title="'+STATUS[s].label+': '+n[s]+'"></button>';
+    }).join("");
+    $("pipelineLegend").innerHTML=Object.keys(STATUS).map(function(s){
+      return '<button data-status-filter="'+s+'"><span class="dot" style="background:'+STATUS[s].color+'"></span>'+STATUS[s].label+' · '+n[s]+'</button>';
+    }).join("");
+    $("navApplicantCount").textContent=candidates.length;
+    $("navInterviewCount").textContent=candidates.filter(function(c){return c.status==="scheduled";}).length;
+  }
+
+  function renderKpis(){
+    var n=counts(jobScope());
+    var pct=function(v){return n.all?Math.round(v/n.all*100):0;};
+    var cards=[
+      {icon:ICONS.users,bg:"var(--brand-soft)",fg:"var(--brand-strong)",num:n.all,label:"Total applicants",sub:"for "+JOBS[state.job].title,status:"all"},
+      {icon:ICONS.inbox,bg:"var(--blue-soft)",fg:"var(--blue)",num:n.new,label:"New to review",sub:pct(n.new)+"% of pipeline",status:"new"},
+      {icon:ICONS.check,bg:"var(--green-soft)",fg:"var(--green)",num:n.shortlisted,label:"Shortlisted",sub:pct(n.shortlisted)+"% shortlist rate",status:"shortlisted"},
+      {icon:ICONS.cal,bg:"var(--violet-soft)",fg:"var(--violet)",num:n.scheduled,label:"Interviews scheduled",sub:"tap to view candidates",status:"scheduled"}
+    ];
+    $("kpis").innerHTML=cards.map(function(k){
+      return '<button class="card kpi" data-status-filter="'+k.status+'" aria-label="Filter: '+k.label+'">'+
+        '<span class="kpi-ic" style="background:'+k.bg+';color:'+k.fg+'">'+k.icon+'</span>'+
+        '<span><span class="kpi-num">'+k.num+'</span><span class="kpi-label" style="display:block">'+k.label+'</span><span class="kpi-sub">'+esc(k.sub)+'</span></span></button>';
+    }).join("");
+  }
+
+  function renderTabs(){
+    var n=counts(jobScope());
+    var tabs=[["all","All"]].concat(Object.keys(STATUS).map(function(s){return [s,STATUS[s].label];}));
+    $("statusTabs").innerHTML=tabs.map(function(t){
+      return '<button class="tab'+(state.status===t[0]?" active":"")+'" role="tab" aria-selected="'+(state.status===t[0])+'" data-status-filter="'+t[0]+'">'+t[1]+'<span class="n">'+n[t[0]]+'</span></button>';
+    }).join("");
+  }
+
+  function renderLocations(){
+    var locs=[];
+    jobScope().forEach(function(c){ if(locs.indexOf(c.location)===-1) locs.push(c.location); });
+    locs.sort();
+    if(state.location!=="all" && locs.indexOf(state.location)===-1) state.location="all";
+    $("locationFilter").innerHTML='<option value="all">Location: All</option>'+locs.map(function(l){
+      return '<option value="'+esc(l)+'"'+(state.location===l?" selected":"")+'>'+esc(l)+'</option>';
+    }).join("");
+  }
+
+  function renderList(){
+    var list=visible(), total=jobScope().length;
+    $("resultCount").textContent=list.length+" of "+total+" candidates";
+    $("listTitle").textContent=state.status==="all"?"All applicants":STATUS[state.status].label+" candidates";
+    $("listShowing").textContent="· "+JOBS[state.job].title;
+    var allSelected=list.length>0 && list.every(function(c){return state.selected[c.id];});
+    $("selectAll").checked=allSelected;
+
+    if(!list.length){
+      $("candidateList").innerHTML='<div class="card empty"><h3>No candidates match</h3><p>Try a different search, location or pipeline stage — or clear the filters to see everyone again.</p><button class="btn primary" id="clearFilters">Clear all filters</button></div>';
+      $("clearFilters").addEventListener("click",clearFilters);
+      return;
+    }
+    $("candidateList").innerHTML=list.map(function(c){
+      var hike=Math.round((c.expected-c.ctc)/c.ctc*100);
+      var interview=c.status==="scheduled"&&c.interview
+        ? '<span class="interview-note">'+ICONS.cal.replace('class="ic"','class="ic" style="width:14px;height:14px;vertical-align:-2px"')+' '+fmtDate(c.interview.date)+' · '+esc(c.interview.time)+' · '+esc(c.interview.type)+'</span>' : "";
+      return '<article class="card cand'+(state.selected[c.id]?" selected":"")+(c.status==="rejected"?" rejected":"")+'">'+
+        '<div class="cand-grid">'+
+          '<label class="cand-check"><input type="checkbox" data-select="'+c.id+'" '+(state.selected[c.id]?"checked":"")+' aria-label="Select '+esc(c.name)+' for bulk actions or comparison"></label>'+
+          '<div class="cand-who"><div class="avatar" style="background:'+AVATAR_BG[c.id%AVATAR_BG.length]+'" aria-hidden="true">'+initials(c.name)+'</div>'+
+            '<div style="min-width:0"><button class="cand-name" data-view="'+c.id+'">'+esc(c.name)+'</button>'+
+            '<div class="cand-role"><b>'+esc(c.designation)+'</b> at '+esc(c.company)+'</div>'+
+            '<div class="skills">'+c.skills.map(function(s){return '<span class="skill">'+esc(s)+'</span>';}).join("")+'</div></div></div>'+
+          '<div class="metrics">'+
+            '<div class="cell"><span class="cell-label">Experience</span><b>'+yrs(c.exp)+'</b></div>'+
+            '<div class="cell"><span class="cell-label">Location</span><b>'+esc(c.location)+'</b></div>'+
+            '<div class="cell"><span class="cell-label">CTC cur. → exp.</span><b>'+money(c.ctc)+'</b> <span class="ctc-arrow">→</span> <b>'+money(c.expected)+'</b><br><span class="ctc-hike">+'+hike+'% expected hike</span></div>'+
+            '<div class="cell"><span class="cell-label">Tenure</span><b>'+yrs(c.tenure)+'</b></div>'+
+          '</div>'+
+          '<div class="cell reason-cell"><span class="cell-label">Reason for change</span><span class="reason" title="'+esc(c.reason)+'">'+esc(c.reason)+'</span></div>'+
+          matchRing(c)+
+        '</div>'+
+        '<div class="cand-foot"><span class="pill '+c.status+'"><span class="dot" style="background:'+STATUS[c.status].color+'"></span>'+STATUS[c.status].label+'</span>'+
+          '<span class="applied">Applied '+appliedLabel(c.appliedDays)+' · via '+esc(c.source)+' · Notice: '+esc(c.notice)+'</span>'+interview+
+          '<div class="actions"><button class="act view" data-view="'+c.id+'">'+ICONS.eye+'Profile</button>'+actionButtons(c)+'</div>'+
+        '</div></article>';
+    }).join("");
+  }
+
+  function renderRail(){
+    var scheduled=candidates.filter(function(c){return c.status==="scheduled"&&c.interview;})
+      .sort(function(a,b){return a.interview.date<b.interview.date?-1:1;});
+    $("upcomingList").innerHTML=scheduled.length?scheduled.map(function(c){
+      var d=new Date(c.interview.date+"T00:00:00");
+      return '<div class="upcoming-item"><div class="date-badge"><b>'+d.getDate()+'</b><span>'+d.toLocaleDateString("en-IN",{month:"short"})+'</span></div>'+
+        '<div class="who" style="flex:1;min-width:0"><b>'+esc(c.name)+'</b><span>'+esc(JOBS[c.job].title)+'</span>'+
+        '<span>'+esc(c.interview.time)+' · '+esc(c.interview.type)+' · with '+esc(c.interview.interviewer)+'</span></div>'+
+        '<button class="btn small" data-view="'+c.id+'">View</button></div>';
+    }).join(""):'<p class="rail-sub" style="margin-top:12px">No interviews scheduled yet. Use the Schedule button on any candidate.</p>';
+
+    var n=counts(jobScope());
+    $("attentionList").innerHTML=
+      '<button class="attention-btn" data-status-filter="new"><span style="color:var(--blue)">'+ICONS.inbox+'</span><span>New applicants<small>Waiting for a first review</small></span><span class="n">'+n.new+'</span></button>'+
+      '<button class="attention-btn" data-status-filter="hold"><span style="color:var(--amber)">'+ICONS.pause+'</span><span>On hold<small>Revisit before they go cold</small></span><span class="n">'+n.hold+'</span></button>'+
+      '<button class="attention-btn" data-status-filter="shortlisted"><span style="color:var(--green)">'+ICONS.check+'</span><span>Ready to schedule<small>Shortlisted, no interview yet</small></span><span class="n">'+n.shortlisted+'</span></button>';
+
+    var list=jobScope();
+    var avg=function(f){ return list.length?list.reduce(function(s,c){return s+f(c);},0)/list.length:0; };
+    var matched=list.filter(function(c){return c.match!=null;});
+    $("insightGrid").innerHTML=
+      '<div class="insight"><b>'+(matched.length?Math.round(matched.reduce(function(s,c){return s+c.match;},0)/matched.length):"—")+'%</b><span>Average profile match</span></div>'+
+      '<div class="insight"><b>'+avg(function(c){return c.exp;}).toFixed(1)+' yrs</b><span>Average experience</span></div>'+
+      '<div class="insight"><b>₹'+avg(function(c){return c.expected;}).toFixed(1)+' L</b><span>Avg. expected CTC</span></div>'+
+      '<div class="insight"><b>'+avg(function(c){return c.tenure;}).toFixed(1)+' yrs</b><span>Avg. current tenure</span></div>';
+
+    var sources={};
+    list.forEach(function(c){ sources[c.source]=(sources[c.source]||0)+1; });
+    var max=Math.max.apply(null,Object.keys(sources).map(function(k){return sources[k];}).concat([1]));
+    $("sourceList").innerHTML=Object.keys(sources).sort(function(a,b){return sources[b]-sources[a];}).map(function(s){
+      return '<div class="source-row"><div class="top"><span>'+esc(s)+'</span><span>'+sources[s]+' candidate'+(sources[s]>1?"s":"")+'</span></div>'+
+        '<div class="bar"><i style="width:'+Math.round(sources[s]/max*100)+'%"></i></div></div>';
+    }).join("");
+  }
+
+  function renderBulk(){
+    var ids=Object.keys(state.selected).filter(function(id){return state.selected[id];});
+    var bar=$("bulkBar");
+    if(!ids.length){ bar.className="bulk-bar"; bar.innerHTML=""; return; }
+    bar.className="bulk-bar show";
+    bar.innerHTML='<span class="n">'+ids.length+' selected</span>'+
+      '<button class="act shortlist" data-bulk="shortlisted">'+ICONS.check+'Shortlist</button>'+
+      '<button class="act hold" data-bulk="hold">'+ICONS.pause+'Hold</button>'+
+      '<button class="act reject" data-bulk="rejected">'+ICONS.x+'Reject</button>'+
+      '<button class="act view" data-bulk="compare" '+(ids.length<2||ids.length>3?"disabled":"")+'>Compare</button>'+
+      '<button class="act view" data-bulk="clear">Clear</button>';
+  }
+
+  function renderAll(){ renderJobBar(); renderKpis(); renderTabs(); renderLocations(); renderList(); renderRail(); renderBulk(); }
+
+  function showToast(msg, undoFn){
+    var t=$("toast");
+    t.innerHTML='<span>'+esc(msg)+'</span>'+(undoFn?'<button id="toastUndo">Undo</button>':"");
+    t.className="toast show";
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.className="toast"; },5200);
+    if(undoFn) $("toastUndo").addEventListener("click",function(){ undoFn(); t.className="toast"; });
+  }
+
+  function setStatus(ids,status,label){
+    var prev={};
+    ids.forEach(function(id){ var c=byId(+id); prev[id]={status:c.status,interview:c.interview}; c.status=status; });
+    renderAll();
+    if(state.drawerId && ids.indexOf(String(state.drawerId))>-1) openDrawer(state.drawerId,true);
+    showToast(label,function(){
+      ids.forEach(function(id){ var c=byId(+id); c.status=prev[id].status; c.interview=prev[id].interview; });
+      renderAll();
+      if(state.drawerId) openDrawer(state.drawerId,true);
+    });
+  }
+
+  function clearFilters(){
+    state.status="all"; state.search=""; state.location="all"; state.exp="all";
+    $("searchInput").value=""; $("expFilter").value="all";
+    renderAll();
+  }
+  function setStatusFilter(s){
+    state.status=s; renderAll();
+    document.querySelector(".toolbar").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  /* ---------- Drawer ---------- */
+  function openDrawer(id,keepScroll){
+    var c=byId(id); if(!c) return;
+    state.drawerId=id;
+    var hike=Math.round((c.expected-c.ctc)/c.ctc*100);
+    var stars=[1,2,3,4,5].map(function(i){
+      return '<button data-rate="'+i+'" class="'+(c.rating>=i?"on":"")+'" aria-label="Rate '+i+' of 5"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg></button>';
+    }).join("");
+    $("drawer").innerHTML=
+      '<div class="drawer-head"><div class="avatar lg" style="background:'+AVATAR_BG[c.id%AVATAR_BG.length]+'" aria-hidden="true">'+initials(c.name)+'</div>'+
+      '<div style="flex:1;min-width:0"><h2>'+esc(c.name)+'</h2><div class="role">'+esc(c.designation)+' at '+esc(c.company)+'</div>'+
+      '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="pill '+c.status+'"><span class="dot" style="background:'+STATUS[c.status].color+'"></span>'+STATUS[c.status].label+'</span>'+
+      (c.match!=null?'<span class="chip">'+c.match+'% profile match</span>':"")+'</div></div>'+
+      '<button class="icon-btn" id="drawerClose" aria-label="Close profile">'+ICONS.x+'</button></div>'+
+      '<div class="drawer-actions">'+actionButtons(c)+'</div>'+
+      (c.status==="scheduled"&&c.interview
+        ? '<div class="interview-box"><b>'+ICONS.cal+'Interview scheduled</b><p>'+fmtDate(c.interview.date)+' at '+esc(c.interview.time)+' · '+esc(c.interview.type)+' · '+esc(c.interview.duration||"45 min")+' with '+esc(c.interview.interviewer)+'</p></div>' : "")+
+      '<h3 class="sec">Candidate snapshot</h3><div class="detail-grid">'+
+        '<div class="detail"><span>Experience</span><b>'+yrs(c.exp)+'</b></div>'+
+        '<div class="detail"><span>Current location</span><b>'+esc(c.location)+'</b></div>'+
+        '<div class="detail"><span>Current company</span><b>'+esc(c.company)+'</b></div>'+
+        '<div class="detail"><span>Current designation</span><b>'+esc(c.designation)+'</b></div>'+
+        '<div class="detail"><span>Current CTC</span><b>'+money(c.ctc)+'</b></div>'+
+        '<div class="detail"><span>Expected CTC</span><b>'+money(c.expected)+' <span class="ctc-hike">(+'+hike+'%)</span></b></div>'+
+        '<div class="detail"><span>Tenure at current company</span><b>'+yrs(c.tenure)+'</b></div>'+
+        '<div class="detail"><span>Notice period</span><b>'+esc(c.notice)+'</b></div>'+
+        '<div class="detail wide"><span>Reason for change</span><p>'+esc(c.reason)+'</p></div>'+
+      '</div>'+
+      '<h3 class="sec">About</h3><p class="summary">'+esc(c.name.split(" ")[0])+' brings '+yrs(c.exp)+' of experience, currently as '+esc(c.designation)+' at '+esc(c.company)+' in '+esc(c.location)+'. Core strengths: '+esc(c.skills.join(", "))+'. Applying for the '+esc(JOBS[c.job].title)+' role via '+esc(c.source)+'.</p>'+
+      '<div class="skills" style="margin-top:12px">'+c.skills.map(function(s){return '<span class="skill">'+esc(s)+'</span>';}).join("")+'</div>'+
+      '<h3 class="sec">Application</h3><div class="detail-grid">'+
+        '<div class="detail"><span>Applied</span><b>'+appliedLabel(c.appliedDays)+'</b></div>'+
+        '<div class="detail"><span>Source</span><b>'+esc(c.source)+'</b></div>'+
+        '<div class="detail"><span>Education</span><b>'+esc(c.education)+'</b></div>'+
+        '<div class="detail"><span>Email</span><b style="word-break:break-all">'+esc(c.email)+'</b></div>'+
+      '</div>'+
+      '<h3 class="sec">Recruiter rating</h3><div class="stars" role="group" aria-label="Rate candidate">'+stars+'</div>'+
+      '<h3 class="sec">Recruiter notes</h3>'+
+      '<textarea class="input" id="drawerNotes" placeholder="Add a note for the hiring team…">'+esc(c.notes)+'</textarea>'+
+      '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">'+
+        '<button class="btn" id="drawerCompare">'+(state.selected[c.id]?"Remove from compare":"Add to compare")+'</button>'+
+        '<a class="btn" href="mailto:'+esc(c.email)+'?subject='+encodeURIComponent("Regarding your application — "+JOBS[c.job].title+" at TimeTappers")+'" style="text-decoration:none">Email candidate</a>'+
+      '</div>';
+    $("drawer").classList.add("show");
+    $("drawer").setAttribute("aria-hidden","false");
+    $("overlay").classList.add("show");
+    if(!keepScroll) $("drawer").scrollTop=0;
+    $("drawerClose").addEventListener("click",closeDrawer);
+    $("drawerNotes").addEventListener("input",function(e){ c.notes=e.target.value; });
+    $("drawerCompare").addEventListener("click",function(){
+      state.selected[c.id]=!state.selected[c.id];
+      if(!state.selected[c.id]) delete state.selected[c.id];
+      renderList(); renderBulk(); openDrawer(c.id,true);
+    });
+    Array.prototype.forEach.call($("drawer").querySelectorAll("[data-rate]"),function(b){
+      b.addEventListener("click",function(){ c.rating=+b.getAttribute("data-rate"); openDrawer(c.id,true); showToast(c.name+" rated "+c.rating+" of 5."); });
+    });
+  }
+  function closeDrawer(){
+    state.drawerId=null;
+    $("drawer").classList.remove("show");
+    $("drawer").setAttribute("aria-hidden","true");
+    if(!$("modalWrap").classList.contains("show")) $("overlay").classList.remove("show");
+  }
+
+  /* ---------- Modal ---------- */
+  function openModal(html,wide){
+    var m=$("modal");
+    m.className="modal"+(wide?" wide":"");
+    m.innerHTML=html;
+    $("modalWrap").classList.add("show");
+    $("overlay").classList.add("show");
+    var first=m.querySelector("input,select,textarea,button:not([data-close])");
+    if(first) setTimeout(function(){ first.focus(); },60);
+    Array.prototype.forEach.call(m.querySelectorAll("[data-close]"),function(b){ b.addEventListener("click",closeModal); });
+  }
+  function closeModal(){
+    $("modalWrap").classList.remove("show");
+    if(!state.drawerId) $("overlay").classList.remove("show");
+  }
+  function modalHead(title,sub){
+    return '<div class="modal-head"><div style="flex:1"><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':"")+'</div>'+
+      '<button class="icon-btn" data-close aria-label="Close">'+ICONS.x+'</button></div>';
+  }
+
+  function openSchedule(id){
+    var c=byId(id);
+    var slots=["10:00 AM","11:00 AM","12:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM"];
+    var types=["Video call","Phone call","On-site"];
+    var chosen={date:(c.interview&&c.interview.date)||isoOffset(1),time:(c.interview&&c.interview.time)||"11:00 AM",type:(c.interview&&c.interview.type)||"Video call"};
+    openModal(
+      modalHead((c.status==="scheduled"?"Reschedule interview":"Schedule interview"),c.name+" · "+JOBS[c.job].title)+
+      '<div class="form-grid">'+
+        '<div><label class="field-label" for="schedDate">Date</label><input class="input" type="date" id="schedDate" value="'+chosen.date+'" min="'+isoOffset(0)+'"></div>'+
+        '<div><label class="field-label" for="schedInterviewer">Interviewer</label><select class="input" id="schedInterviewer">'+
+          ["Design Lead","Engineering Manager","HR Lead","Hiring Manager","Priya Sharma (Recruiter)"].map(function(i){
+            return '<option'+(c.interview&&c.interview.interviewer===i?" selected":"")+'>'+i+'</option>';
+          }).join("")+'</select></div>'+
+        '<div class="full"><span class="field-label">Time slot</span><div class="slot-row" id="slotRow">'+
+          slots.map(function(s){return '<button class="slot'+(s===chosen.time?" active":"")+'" data-slot="'+s+'">'+s+'</button>';}).join("")+'</div></div>'+
+        '<div class="full"><span class="field-label">Interview type</span><div class="slot-row" id="typeRow">'+
+          types.map(function(t){return '<button class="slot'+(t===chosen.type?" active":"")+'" data-type="'+t+'">'+t+'</button>';}).join("")+'</div></div>'+
+        '<div><label class="field-label" for="schedDuration">Duration</label><select class="input" id="schedDuration"><option>30 min</option><option selected>45 min</option><option>60 min</option></select></div>'+
+        '<div><label class="field-label" for="schedNote">Note for candidate (optional)</label><input class="input" id="schedNote" placeholder="e.g. Please keep your portfolio ready"></div>'+
+      '</div>'+
+      '<div class="modal-foot"><button class="btn" data-close>Cancel</button><button class="btn primary" id="schedConfirm">'+ICONS.cal+'Confirm schedule</button></div>'
+    );
+    function pick(rowId,attr,key){
+      Array.prototype.forEach.call($(rowId).querySelectorAll("button"),function(b){
+        b.addEventListener("click",function(){
+          chosen[key]=b.getAttribute(attr);
+          Array.prototype.forEach.call($(rowId).querySelectorAll("button"),function(x){x.classList.toggle("active",x===b);});
+        });
+      });
+    }
+    pick("slotRow","data-slot","time");
+    pick("typeRow","data-type","type");
+    $("schedConfirm").addEventListener("click",function(){
+      var date=$("schedDate").value;
+      if(!date){ showToast("Please pick an interview date."); return; }
+      var prev={status:c.status,interview:c.interview};
+      c.interview={date:date,time:chosen.time,type:chosen.type,interviewer:$("schedInterviewer").value,duration:$("schedDuration").value};
+      c.status="scheduled";
+      closeModal(); renderAll();
+      if(state.drawerId===c.id) openDrawer(c.id,true);
+      showToast("Interview scheduled with "+c.name+" on "+fmtDate(date)+" at "+chosen.time+".",function(){
+        c.status=prev.status; c.interview=prev.interview; renderAll();
+        if(state.drawerId===c.id) openDrawer(c.id,true);
+      });
+    });
+  }
+
+  function openCompare(ids){
+    var list=ids.map(function(id){return byId(+id);});
+    var rows=[
+      ["Current designation",function(c){return c.designation;}],
+      ["Current company",function(c){return c.company;}],
+      ["Experience",function(c){return yrs(c.exp);}],
+      ["Current location",function(c){return c.location;}],
+      ["Current CTC",function(c){return money(c.ctc);}],
+      ["Expected CTC",function(c){return money(c.expected)+" (+"+Math.round((c.expected-c.ctc)/c.ctc*100)+"%)";}],
+      ["Tenure",function(c){return yrs(c.tenure);}],
+      ["Notice period",function(c){return c.notice;}],
+      ["Profile match",function(c){return c.match==null?"—":c.match+"%";}],
+      ["Status",function(c){return STATUS[c.status].label;}],
+      ["Reason for change",function(c){return c.reason;}],
+      ["Skills",function(c){return c.skills.join(", ");}]
+    ];
+    openModal(
+      modalHead("Compare candidates","Side-by-side view of the key hiring variables.")+
+      '<div class="compare-scroll"><table class="compare"><thead><tr><th></th>'+
+      list.map(function(c){return '<th><div style="display:flex;gap:9px;align-items:center"><span class="avatar sm" style="background:'+AVATAR_BG[c.id%AVATAR_BG.length]+'">'+initials(c.name)+'</span>'+esc(c.name)+'</div></th>';}).join("")+
+      '</tr></thead><tbody>'+
+      rows.map(function(r){return '<tr><td>'+r[0]+'</td>'+list.map(function(c){return '<td>'+esc(r[1](c))+'</td>';}).join("")+'</tr>';}).join("")+
+      '<tr><td>Actions</td>'+list.map(function(c){
+        return '<td><div style="display:flex;gap:6px;flex-wrap:wrap">'+
+          '<button class="act shortlist" data-action="shortlisted" data-id="'+c.id+'">Shortlist</button>'+
+          '<button class="act schedule" data-action="schedule" data-id="'+c.id+'">Schedule</button></div></td>';
+      }).join("")+'</tr>'+
+      '</tbody></table></div>'+
+      '<div class="modal-foot"><button class="btn" data-close>Close comparison</button></div>',true);
+  }
+
+  function openAdd(){
+    openModal(
+      modalHead("Add candidate","Manually add an applicant to this pipeline.")+
+      '<form id="addForm"><div class="form-grid">'+
+        '<div><label class="field-label" for="aName">Full name *</label><input class="input" id="aName" required placeholder="e.g. Aditi Rao"></div>'+
+        '<div><label class="field-label" for="aJob">Applying for</label><select class="input" id="aJob">'+
+          Object.keys(JOBS).filter(function(k){return k!=="all";}).map(function(k){
+            return '<option value="'+k+'"'+(state.job===k?" selected":"")+'>'+JOBS[k].title+'</option>';
+          }).join("")+'</select></div>'+
+        '<div><label class="field-label" for="aDesignation">Current designation *</label><input class="input" id="aDesignation" required placeholder="e.g. Product Designer"></div>'+
+        '<div><label class="field-label" for="aCompany">Current company *</label><input class="input" id="aCompany" required placeholder="e.g. Acme Labs"></div>'+
+        '<div><label class="field-label" for="aLocation">Current location *</label><input class="input" id="aLocation" required placeholder="e.g. Bengaluru"></div>'+
+        '<div><label class="field-label" for="aExp">Experience (years) *</label><input class="input" id="aExp" type="number" min="0" step="0.5" required placeholder="4"></div>'+
+        '<div><label class="field-label" for="aCtc">Current CTC (₹ LPA) *</label><input class="input" id="aCtc" type="number" min="0" step="0.5" required placeholder="14"></div>'+
+        '<div><label class="field-label" for="aExpected">Expected CTC (₹ LPA) *</label><input class="input" id="aExpected" type="number" min="0" step="0.5" required placeholder="18"></div>'+
+        '<div><label class="field-label" for="aTenure">Tenure at current company (years)</label><input class="input" id="aTenure" type="number" min="0" step="0.1" placeholder="1.5"></div>'+
+        '<div><label class="field-label" for="aNotice">Notice period</label><select class="input" id="aNotice"><option>Immediate</option><option>15 days</option><option selected>30 days</option><option>45 days</option><option>60 days</option><option>90 days</option></select></div>'+
+        '<div class="full"><label class="field-label" for="aReason">Reason for change</label><input class="input" id="aReason" placeholder="Why are they looking to move?"></div>'+
+        '<div class="full"><label class="field-label" for="aSkills">Skills (comma separated)</label><input class="input" id="aSkills" placeholder="Figma, UX Research, Prototyping"></div>'+
+      '</div><div class="modal-foot"><button type="button" class="btn" data-close>Cancel</button>'+
+      '<button type="submit" class="btn primary">Add to pipeline</button></div></form>'
+    );
+    Array.prototype.forEach.call($("modal").querySelectorAll("[data-close]"),function(b){ b.addEventListener("click",closeModal); });
+    $("addForm").addEventListener("submit",function(e){
+      e.preventDefault();
+      var name=$("aName").value.trim();
+      var c={
+        id:nextId++, job:$("aJob").value, name:name,
+        designation:$("aDesignation").value.trim(), company:$("aCompany").value.trim(),
+        location:$("aLocation").value.trim(), exp:+$("aExp").value||0,
+        ctc:+$("aCtc").value||0, expected:+$("aExpected").value||0,
+        tenure:+$("aTenure").value||0, reason:$("aReason").value.trim()||"Not shared yet.",
+        skills:$("aSkills").value.split(",").map(function(s){return s.trim();}).filter(Boolean).slice(0,4),
+        match:null, appliedDays:0, source:"Manual entry", notice:$("aNotice").value,
+        education:"—", status:"new", rating:0, notes:"",
+        email:name.toLowerCase().replace(/[^a-z ]/g,"").replace(/\s+/g,".")+"@example.com"
+      };
+      if(!c.skills.length) c.skills=["To be assessed"];
+      candidates.unshift(c);
+      if(state.job!=="all" && state.job!==c.job){ state.job=c.job; $("jobSelect").value=c.job; }
+      state.status="new";
+      closeModal(); renderAll();
+      showToast(name+" added to the "+JOBS[c.job].title+" pipeline.");
+    });
+  }
+
+  function openSettings(){
+    var theme=document.documentElement.getAttribute("data-theme")||"system";
+    var density=document.body.classList.contains("compact")?"compact":"comfortable";
+    openModal(
+      modalHead("Settings","Personalise how the dashboard looks on this device.")+
+      '<span class="field-label">Appearance</span><div class="seg" id="themeSeg">'+
+        ["system","light","dark"].map(function(t){return '<button data-theme-val="'+t+'" class="'+(theme===t?"active":"")+'">'+t[0].toUpperCase()+t.slice(1)+'</button>';}).join("")+'</div>'+
+      '<span class="field-label" style="margin-top:18px">Candidate list density</span><div class="seg" id="densitySeg">'+
+        ["comfortable","compact"].map(function(t){return '<button data-density-val="'+t+'" class="'+(density===t?"active":"")+'">'+t[0].toUpperCase()+t.slice(1)+'</button>';}).join("")+'</div>'+
+      '<div class="modal-foot"><button class="btn primary" data-close>Done</button></div>'
+    );
+    Array.prototype.forEach.call($("themeSeg").querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){
+        var v=b.getAttribute("data-theme-val");
+        if(v==="system") document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme",v);
+        Array.prototype.forEach.call($("themeSeg").querySelectorAll("button"),function(x){x.classList.toggle("active",x===b);});
+      });
+    });
+    Array.prototype.forEach.call($("densitySeg").querySelectorAll("button"),function(b){
+      b.addEventListener("click",function(){
+        document.body.classList.toggle("compact",b.getAttribute("data-density-val")==="compact");
+        Array.prototype.forEach.call($("densitySeg").querySelectorAll("button"),function(x){x.classList.toggle("active",x===b);});
+      });
+    });
+  }
+
+  function exportCsv(){
+    var list=visible();
+    var head=["Name","Applying for","Current designation","Current company","Experience (years)","Current location","Current CTC (LPA)","Expected CTC (LPA)","Tenure (years)","Reason for change","Status","Notice period","Source","Skills"];
+    var rows=list.map(function(c){
+      return [c.name,JOBS[c.job].title,c.designation,c.company,c.exp,c.location,c.ctc,c.expected,c.tenure,c.reason,STATUS[c.status].label,c.notice,c.source,c.skills.join("; ")];
+    });
+    var csv=[head].concat(rows).map(function(r){
+      return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"';}).join(",");
+    }).join("\n");
+    var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="timetappers-applicants-"+state.job+".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    showToast("Exported "+list.length+" candidate"+(list.length===1?"":"s")+" to CSV.");
+  }
+
+  /* ---------- Events ---------- */
+  document.addEventListener("click",function(e){
+    var t=e.target.closest("[data-action],[data-view],[data-status-filter],[data-bulk],[data-nav]");
+    if(!t) return;
+    if(t.hasAttribute("data-action")){
+      var id=+t.getAttribute("data-id"), action=t.getAttribute("data-action"), c=byId(id);
+      if(action==="schedule"){ closeModal(); openSchedule(id); }
+      else setStatus([String(id)],action,c.name+" marked as "+STATUS[action].label+".");
+    } else if(t.hasAttribute("data-view")){
+      openDrawer(+t.getAttribute("data-view"));
+    } else if(t.hasAttribute("data-status-filter")){
+      setStatusFilter(t.getAttribute("data-status-filter"));
+    } else if(t.hasAttribute("data-bulk")){
+      var kind=t.getAttribute("data-bulk");
+      var ids=Object.keys(state.selected).filter(function(k){return state.selected[k];});
+      if(kind==="clear"){ state.selected={}; renderList(); renderBulk(); }
+      else if(kind==="compare"){ if(ids.length>=2&&ids.length<=3) openCompare(ids); }
+      else { setStatus(ids,kind,ids.length+" candidate"+(ids.length>1?"s":"")+" marked as "+STATUS[kind].label+"."); state.selected={}; renderList(); renderBulk(); }
+    } else if(t.hasAttribute("data-nav")){
+      var nav=t.getAttribute("data-nav");
+      if(nav==="settings") openSettings();
+      else if(nav==="interviews") setStatusFilter("scheduled");
+      else if(nav==="applicants"){ state.status="all"; renderAll(); window.scrollTo({top:0,behavior:"smooth"}); }
+      else if(nav==="dashboard"){ window.scrollTo({top:0,behavior:"smooth"}); }
+      else if(nav==="jobs"){ window.scrollTo({top:0,behavior:"smooth"}); setTimeout(function(){$("jobSelect").focus();},350); }
+      else if(nav==="talent"){ state.job="all"; $("jobSelect").value="all"; state.status="all"; renderAll(); showToast("Showing the full talent pool across all open roles."); }
+      else if(nav==="reports"){ $("insightsCard").scrollIntoView({behavior:"smooth",block:"center"}); }
+      else if(nav==="design"){ $("designNotes").scrollIntoView({behavior:"smooth",block:"start"}); }
+    }
+  });
+  document.addEventListener("change",function(e){
+    var t=e.target;
+    if(t.hasAttribute && t.hasAttribute("data-select")){
+      var id=t.getAttribute("data-select");
+      if(t.checked) state.selected[id]=true; else delete state.selected[id];
+      renderList(); renderBulk();
+    }
+  });
+  $("jobSelect").addEventListener("change",function(e){ state.job=e.target.value; state.selected={}; renderAll(); });
+  $("searchInput").addEventListener("input",function(e){ state.search=e.target.value.trim(); renderList(); });
+  $("locationFilter").addEventListener("change",function(e){ state.location=e.target.value; renderList(); });
+  $("expFilter").addEventListener("change",function(e){ state.exp=e.target.value; renderList(); });
+  $("sortSelect").addEventListener("change",function(e){ state.sort=e.target.value; renderList(); });
+  $("selectAll").addEventListener("change",function(e){
+    visible().forEach(function(c){ if(e.target.checked) state.selected[c.id]=true; else delete state.selected[c.id]; });
+    renderList(); renderBulk();
+  });
+  $("exportBtn").addEventListener("click",exportCsv);
+  $("addBtn").addEventListener("click",openAdd);
+  $("overlay").addEventListener("click",function(){ closeModal(); closeDrawer(); });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){ closeModal(); closeDrawer(); }
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
